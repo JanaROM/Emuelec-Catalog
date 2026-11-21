@@ -1,0 +1,106 @@
+Sistema: Amstrad CPC . archivo : amstradcpc.jsonl
+Sistema: Amstrad GX4000 . archivo : amstradgx4000.jsonl
+Sistema: Arcade . archivo : arcade.jsonl
+Sistema: Arcade MAME . archivo : mame.jsonl
+Sistema: Atari 2600 . archivo : atari2600.jsonl
+Sistema: Atari 5200 . archivo : atari5200.jsonl
+Sistema: Atari 7800 . archivo : atari7800.jsonl
+Sistema: Atari 800 . archivo : atari800.jsonl
+Sistema: Atari Jaguar . archivo : atarijaguar.jsonl
+Sistema: Atari Lynx . archivo : atarilynx.jsonl
+Sistema: Atari ST . archivo : atarist.jsonl
+Sistema: Atomiswave . archivo : atomiswave.jsonl
+Sistema: Bandai Wonderswan . archivo : wonderswan.jsonl
+Sistema: Bandai Wonderswan Color . archivo : wonderswancolor.jsonl
+Sistema: Capcom PlaySystem 1 . archivo : cps1.jsonl
+Sistema: Capcom PlaySystem 2 . archivo : cps2.jsonl
+Sistema: Capcom PlaySystem 3 . archivo : cps3.jsonl
+Sistema: ColecoVision . archivo : colecovision.jsonl
+Sistema: Commodore 128 . archivo : c128.jsonl
+Sistema: Commodore 64 . archivo : c64.jsonl
+Sistema: Commodore Amiga . archivo : amiga.jsonl
+Sistema: Commodore Amiga CD 32 . archivo : amigacd32.jsonl
+Sistema: Commodore Plus4 . archivo : c16.jsonl
+Sistema: Commodore Vic 20 . archivo : vic20.jsonl
+Sistema: Daphne . archivo : daphne.jsonl
+Sistema: Doom . archivo : prboom.jsonl
+Sistema: DOS x86 . archivo : pc.jsonl
+Sistema: EasyRPG . archivo : easyrpg.jsonl
+Sistema: Electronika . archivo : bk.jsonl
+Sistema: Final Burn Neo . archivo : fbn.jsonl
+Sistema: Gamemaker Loader . archivo : gmloader.jsonl
+Sistema: Ikemen . archivo : ikemen.jsonl
+Sistema: Java Games . archivo : freej2me.jsonl
+Sistema: Magnavox Odyssey 2 . archivo : odyssey2.jsonl
+Sistema: Mattel Intellivision . archivo : intellivision.jsonl
+Sistema: MegaDuck . archivo : megaduck.jsonl
+Sistema: Milton Bradley Vectrex . archivo : vectrex.jsonl
+Sistema: MSX . archivo : msx.jsonl
+Sistema: MSX2 . archivo : msx2.jsonl
+Sistema: Near's Super Nintendo MSU1 . archivo : snesmsu1.jsonl
+Sistema: NEC PC-9800 . archivo : pc-9800.jsonl
+Sistema: NEC PC-Engine . archivo : pcengine.jsonl
+Sistema: NEC PC-Engine CD . archivo : pcenginecd.jsonl
+Sistema: NEC PC-FX . archivo : pcfx.jsonl
+Sistema: NEC Super Grafx . archivo : supergrafx.jsonl
+Sistema: NEC TurboGrafx 16 . archivo : tg16.jsonl
+Sistema: NEC TurboGrafx 16-CD . archivo : tg16cd.jsonl
+Sistema: Nintendo 64 . archivo : n64.jsonl
+Sistema: Nintendo Entertainment System . archivo : nes.jsonl
+Sistema: Nintendo Entertainment System Hacks . archivo : nesh.jsonl
+Sistema: Nintendo Famicom . archivo : famicom.jsonl
+Sistema: Nintendo Famicom Disk System . archivo : fds.jsonl
+Sistema: Nintendo Game and Watch . archivo : gameandwatch.jsonl
+Sistema: Nintendo Game Boy . archivo : gb.jsonl
+Sistema: Nintendo Game Boy Advance . archivo : gba.jsonl
+Sistema: Nintendo Game Boy Advance hacks . archivo : gbah.jsonl
+Sistema: Nintendo Game Boy Color . archivo : gbc.jsonl
+Sistema: Nintendo Game Boy Color Hacks . archivo : gbch.jsonl
+Sistema: Nintendo Game Boy Hacks . archivo : gbh.jsonl
+Sistema: Nintendo GameCube . archivo : gamecube.jsonl
+Sistema: Nintendo Super Famicom . archivo : sfc.jsonl
+Sistema: Nintendo Super Nintendo . archivo : snes.jsonl
+Sistema: Nintendo Super Nintendo Hacks . archivo : snesh.jsonl
+Sistema: Nintendo Virtual Boy . archivo : virtualboy.jsonl
+Sistema: Nintendo Wii . archivo : wii.jsonl
+Sistema: OpenBOR . archivo : openbor.jsonl
+Sistema: Panasonic 3DO . archivo : 3do.jsonl
+Sistema: Philips VideoPac . archivo : videopac.jsonl
+Sistema: Phillips CDI . archivo : phillips-cdi.jsonl
+Sistema: PICO-8 fantasy console . archivo : pico8.jsonl
+Sistema: Pokemon Mini . archivo : pokemini.jsonl
+Sistema: PolyGame Master . archivo : pgm2.jsonl
+Sistema: Satellaview . archivo : satellaview.jsonl
+Sistema: ScummVM . archivo : scummvm.jsonl
+Sistema: Sega 32X . archivo : sega32x.jsonl
+Sistema: Sega CD . archivo : segacd.jsonl
+Sistema: Sega Dreamcast . archivo : dreamcast.jsonl
+Sistema: Sega Game Gear . archivo : gamegear.jsonl
+Sistema: Sega Game Gear Hacks . archivo : ggh.jsonl
+Sistema: Sega Genesis . archivo : genesis.jsonl
+Sistema: Sega Genesis Hacks . archivo : genh.jsonl
+Sistema: Sega Master System . archivo : mastersystem.jsonl
+Sistema: Sega Mega Drive . archivo : megadrive.jsonl
+Sistema: Sega Mega Drive Japan . archivo : megadrive-japan.jsonl
+Sistema: Sega Mega Drive MSU . archivo : megadrivemsu.jsonl
+Sistema: Sega Naomi . archivo : naomi.jsonl
+Sistema: Sega Saturn . archivo : saturn.jsonl
+Sistema: Sega SC-3000 . archivo : sc-3000.jsonl
+Sistema: Sega SG-1000 . archivo : sg-1000.jsonl
+Sistema: Sharp X1 . archivo : x1.jsonl
+Sistema: Sharp X68000 . archivo : x68000.jsonl
+Sistema: Sinclair ZX Spectrum . archivo : zxspectrum.jsonl
+Sistema: Sinclair ZX81 . archivo : zx81.jsonl
+Sistema: SNK Neo-Geo . archivo : neogeo.jsonl
+Sistema: SNK Neo-Geo CD . archivo : neocd.jsonl
+Sistema: SNK Neo-Geo Pocket . archivo : ngp.jsonl
+Sistema: SNK Neo-Geo Pocket Color . archivo : ngpc.jsonl
+Sistema: Solarus . archivo : solarus.jsonl
+Sistema: Sony Playstation . archivo : psx.jsonl
+Sistema: Sony Playstation Portable . archivo : psp.jsonl
+Sistema: Sony Playstation Portable Minis . archivo : pspminis.jsonl
+Sistema: SuFami Turbo . archivo : sufami.jsonl
+Sistema: Supervision . archivo : supervision.jsonl
+Sistema: TIC-80 . archivo : tic-80.jsonl
+Sistema: Uzebox . archivo : uzebox.jsonl
+Sistema: Wolfenstein 3D . archivo : ecwolf.jsonl
