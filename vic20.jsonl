@@ -1,0 +1,4 @@
+# Free games list for: Commodore Vic 20 (EmuELEC folder name: vic20)
+# One game per line, written as JSON. Lines that start with # are ignored. Only add free, public-domain or homebrew games that the author lets people share.
+# Accepted file types: .d64 .g64 .t64 .x64 .zip
+# {"label": "Game name", "system": "vic20", "url": "https://direct.link/to/the/game/file", "source": "where it comes from", "author": "who made it", "size": 12345}
