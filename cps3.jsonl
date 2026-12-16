@@ -1,4 +1,6 @@
-# Free games list for: Capcom PlaySystem 3 (EmuELEC folder name: cps3)
-# One game per line, written as JSON. Lines that start with # are ignored. Only add free, public-domain or homebrew games that the author lets people share.
-# Accepted file types: .7z .zip
-# {"label": "Game name", "system": "cps3", "url": "https://direct.link/to/the/game/file", "source": "where it comes from", "author": "who made it", "size": 12345}
+{"label": "jojoban", "system": "cps3", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/jojoban.zip", "source": "archive.org", "author": "Unknown", "size": 54253322}
+{"label": "jojonr2", "system": "cps3", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/jojonr2.zip", "source": "archive.org", "author": "Unknown", "size": 46011514}
+{"label": "redearth", "system": "cps3", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/redearth.zip", "source": "archive.org", "author": "Unknown", "size": 38377881}
+{"label": "sfiii", "system": "cps3", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/sfiii.zip", "source": "archive.org", "author": "Unknown", "size": 38870712}
+{"label": "sfiii2", "system": "cps3", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/sfiii2.zip", "source": "archive.org", "author": "Unknown", "size": 43778048}
+{"label": "sfiii3", "system": "cps3", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/sfiii3.zip", "source": "archive.org", "author": "Unknown", "size": 70590136}

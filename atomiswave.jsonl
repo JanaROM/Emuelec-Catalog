@@ -1,4 +1,34 @@
-# Free games list for: Atomiswave (EmuELEC folder name: atomiswave)
-# One game per line, written as JSON. Lines that start with # are ignored. Only add free, public-domain or homebrew games that the author lets people share.
-# Accepted file types: .7z .bin .dat .lst .zip
-# {"label": "Game name", "system": "atomiswave", "url": "https://direct.link/to/the/game/file", "source": "where it comes from", "author": "who made it", "size": 12345}
+{"label": "Animal Basket", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/anmlbskt.zip", "source": "archive.org", "author": "MOSS", "size": 16651386}
+{"label": "Animal Basket", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/anmlbskta.zip", "source": "archive.org", "author": "MOSS", "size": 45969571}
+{"label": "Sega Bass Fishing Challenge", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/basschal.zip", "source": "archive.org", "author": "SEGA", "size": 109471334}
+{"label": "Sega Bass Fishing Challenge", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/basschalo.zip", "source": "archive.org", "author": "SEGA", "size": 109460848}
+{"label": "Block Pong-Pong", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/blokpong.zip", "source": "archive.org", "author": "MOSS", "size": 29118955}
+{"label": "Sega Clay Challenge", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/claychal.zip", "source": "archive.org", "author": "SEGA", "size": 108118671}
+{"label": "Demolish Fist", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/demofist.zip", "source": "archive.org", "author": "Dimps", "size": 109639106}
+{"label": "Dirty Pigskin Football", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/dirtypig.zip", "source": "archive.org", "author": "Play Mechanix", "size": 120607211}
+{"label": "Dolphin Blue", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/dolphin.zip", "source": "archive.org", "author": "Sammy Corporation", "size": 82638274}
+{"label": "Fist of the North Star", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/fotns.zip", "source": "archive.org", "author": "Arc System Works", "size": 117702656}
+{"label": "Faster Than Speed", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/ftspeed.zip", "source": "archive.org", "author": "Sammy Corporation", "size": 96961822}
+{"label": "Guilty Gear Isuka", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/ggisuka.zip", "source": "archive.org", "author": "Arc System Works", "size": 132047175}
+{"label": "Guilty Gear X Ver. 1.5", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/ggx15.zip", "source": "archive.org", "author": "Arc System Works", "size": 113571266}
+{"label": "The King of Fighters Neowave", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/kofnw.zip", "source": "archive.org", "author": "SNK Playmore", "size": 101072240}
+{"label": "The King of Fighters Neowave", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/kofnwj.zip", "source": "archive.org", "author": "SNK Playmore", "size": 101072240}
+{"label": "The King of Fighters XI", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/kofxi.zip", "source": "archive.org", "author": "SNK Playmore", "size": 233108930}
+{"label": "Knights of Valour : The Seven Spirits", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/kov7sprt.zip", "source": "archive.org", "author": "IGS", "size": 109230161}
+{"label": "Maximum Speed", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/maxspeed.zip", "source": "archive.org", "author": "Sims", "size": 73043804}
+{"label": "Metal Slug 6", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/mslug6.zip", "source": "archive.org", "author": "SNK Playmore", "size": 131470458}
+{"label": "NeoGeo Battle Coliseum", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/ngbc.zip", "source": "archive.org", "author": "SNK Playmore", "size": 218187694}
+{"label": "NeoGeo Battle Coliseum", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/ngbcj.zip", "source": "archive.org", "author": "SNK Playmore", "size": 218187694}
+{"label": "Ranger Mission", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/rangrmsn.zip", "source": "archive.org", "author": "RIZ", "size": 81558241}
+{"label": "The Rumble Fish", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/rumblef.zip", "source": "archive.org", "author": "Dimps", "size": 109691535}
+{"label": "The Rumble Fish 2", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/rumblef2.zip", "source": "archive.org", "author": "Dimps", "size": 146674810}
+{"label": "The Rumble Fish", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/rumblefp.zip", "source": "archive.org", "author": "Dimps", "size": 119254548}
+{"label": "The Rumble Fish 2", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/rumblf2p.zip", "source": "archive.org", "author": "Dimps", "size": 115133644}
+{"label": "Net Select Salaryman Kintaro", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/salmankt.zip", "source": "archive.org", "author": "Yuki Enterprise", "size": 106147348}
+{"label": "Samurai Shodown 6 - Tale of the World's Greatest Swordsman", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/samsptk.zip", "source": "archive.org", "author": "SNK Playmore", "size": 217432719}
+{"label": "Sports Shooting USA", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/sprtshot.zip", "source": "archive.org", "author": "Sammy Corporation", "size": 58783170}
+{"label": "Sushi Bar", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/sushibar.zip", "source": "archive.org", "author": "Sammy Corporation", "size": 37685821}
+{"label": "Net Select Horse Racing - Victory Furlong", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/vfurlong.zip", "source": "archive.org", "author": "Progress", "size": 118080143}
+{"label": "WaiWai Drive", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/waidrive.zip", "source": "archive.org", "author": "MOSS", "size": 11985223}
+{"label": "Extreme Hunting 2", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/xtrmhnt2.zip", "source": "archive.org", "author": "SEGA", "size": 122148618}
+{"label": "Extreme Hunting", "system": "atomiswave", "url": "https://archive.org/download/atomiswave_nonmerged/Atomiswave/xtrmhunt.zip", "source": "archive.org", "author": "Sammy Corporation", "size": 104259911}
