@@ -1,4 +1,41 @@
-# Free games list for: Capcom PlaySystem 2 (EmuELEC folder name: cps2)
-# One game per line, written as JSON. Lines that start with # are ignored. Only add free, public-domain or homebrew games that the author lets people share.
-# Accepted file types: .7z .zip
-# {"label": "Game name", "system": "cps2", "url": "https://direct.link/to/the/game/file", "source": "where it comes from", "author": "who made it", "size": 12345}
+{"label": "1944", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/1944.zip", "source": "archive.org", "author": "Unknown", "size": 15445524}
+{"label": "19xx", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/19xx.zip", "source": "archive.org", "author": "Unknown", "size": 7843348}
+{"label": "armwar", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/armwar.zip", "source": "archive.org", "author": "Unknown", "size": 15571353}
+{"label": "avsp", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/avsp.zip", "source": "archive.org", "author": "Unknown", "size": 8965324}
+{"label": "batcir", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/batcir.zip", "source": "archive.org", "author": "Unknown", "size": 11314135}
+{"label": "choko", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/choko.zip", "source": "archive.org", "author": "Unknown", "size": 4928307}
+{"label": "csclub", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/csclub.zip", "source": "archive.org", "author": "Unknown", "size": 6312427}
+{"label": "cybots", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/cybots.zip", "source": "archive.org", "author": "Unknown", "size": 20185088}
+{"label": "ddsom", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/ddsom.zip", "source": "archive.org", "author": "Unknown", "size": 16976445}
+{"label": "ddtod", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/ddtod.zip", "source": "archive.org", "author": "Unknown", "size": 10768875}
+{"label": "dimahoo", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/dimahoo.zip", "source": "archive.org", "author": "Unknown", "size": 14627635}
+{"label": "dstlk", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/dstlk.zip", "source": "archive.org", "author": "Unknown", "size": 14910750}
+{"label": "ecofghtr", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/ecofghtr.zip", "source": "archive.org", "author": "Unknown", "size": 8011120}
+{"label": "gigawing", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/gigawing.zip", "source": "archive.org", "author": "Unknown", "size": 12635340}
+{"label": "hsf2", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/hsf2.zip", "source": "archive.org", "author": "Unknown", "size": 20982005}
+{"label": "jyangoku", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/jyangoku.zip", "source": "archive.org", "author": "Unknown", "size": 3942645}
+{"label": "megaman2", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/megaman2.zip", "source": "archive.org", "author": "Unknown", "size": 7402946}
+{"label": "mmancp2u", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/mmancp2u.zip", "source": "archive.org", "author": "Unknown", "size": 6899630}
+{"label": "mmatrix", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/mmatrix.zip", "source": "archive.org", "author": "Unknown", "size": 19105054}
+{"label": "mpang", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/mpang.zip", "source": "archive.org", "author": "Unknown", "size": 5567938}
+{"label": "msh", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/msh.zip", "source": "archive.org", "author": "Unknown", "size": 20101201}
+{"label": "mshvsf", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/mshvsf.zip", "source": "archive.org", "author": "Unknown", "size": 23121100}
+{"label": "mvsc", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/mvsc.zip", "source": "archive.org", "author": "Unknown", "size": 22701670}
+{"label": "nwarr", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/nwarr.zip", "source": "archive.org", "author": "Unknown", "size": 20122173}
+{"label": "progear", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/progear.zip", "source": "archive.org", "author": "Unknown", "size": 13799260}
+{"label": "pzloop2", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/pzloop2.zip", "source": "archive.org", "author": "Unknown", "size": 11146362}
+{"label": "qndream", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/qndream.zip", "source": "archive.org", "author": "Unknown", "size": 6931087}
+{"label": "ringdest", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/ringdest.zip", "source": "archive.org", "author": "Unknown", "size": 13012828}
+{"label": "sfa", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/sfa.zip", "source": "archive.org", "author": "Unknown", "size": 7361003}
+{"label": "sfa2", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/sfa2.zip", "source": "archive.org", "author": "Unknown", "size": 13683916}
+{"label": "sfa3", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/sfa3.zip", "source": "archive.org", "author": "Unknown", "size": 23351787}
+{"label": "sfz2al", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/sfz2al.zip", "source": "archive.org", "author": "Unknown", "size": 13715374}
+{"label": "sgemf", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/sgemf.zip", "source": "archive.org", "author": "Unknown", "size": 16431185}
+{"label": "spf2t", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/spf2t.zip", "source": "archive.org", "author": "Unknown", "size": 5242880}
+{"label": "ssf2", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/ssf2.zip", "source": "archive.org", "author": "Unknown", "size": 10328473}
+{"label": "ssf2t", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/ssf2t.zip", "source": "archive.org", "author": "Unknown", "size": 11890851}
+{"label": "vhunt2", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/vhunt2.zip", "source": "archive.org", "author": "Unknown", "size": 23456645}
+{"label": "vsav", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/vsav.zip", "source": "archive.org", "author": "Unknown", "size": 23414702}
+{"label": "vsav2", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/vsav2.zip", "source": "archive.org", "author": "Unknown", "size": 23414702}
+{"label": "xmcota", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/xmcota.zip", "source": "archive.org", "author": "Unknown", "size": 20059258}
+{"label": "xmvsf", "system": "cps2", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/xmvsf.zip", "source": "archive.org", "author": "Unknown", "size": 19608371}

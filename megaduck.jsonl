@@ -1,4 +1,25 @@
-# Free games list for: MegaDuck (EmuELEC folder name: megaduck)
-# One game per line, written as JSON. Lines that start with # are ignored. Only add free, public-domain or homebrew games that the author lets people share.
-# Accepted file types: .7z .bin .zip
-# {"label": "Game name", "system": "megaduck", "url": "https://direct.link/to/the/game/file", "source": "where it comes from", "author": "who made it", "size": 12345}
+{"label": "2nd Space", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/2nd%20Space.zip", "source": "archive.org", "author": "Unknown", "size": 58920}
+{"label": "Ant Soldiers", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Ant%20Soldiers.zip", "source": "archive.org", "author": "Unknown", "size": 73226}
+{"label": "Arctic Zone", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Arctic%20Zone.zip", "source": "archive.org", "author": "Unknown", "size": 18913}
+{"label": "Armour Force", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Armour%20Force.zip", "source": "archive.org", "author": "Unknown", "size": 40775}
+{"label": "Beast Fighter", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Beast%20Fighter.zip", "source": "archive.org", "author": "Unknown", "size": 78274}
+{"label": "Black Forest Tale", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Black%20Forest%20Tale.zip", "source": "archive.org", "author": "Unknown", "size": 43141}
+{"label": "Bomb Disposer", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Bomb%20Disposer.zip", "source": "archive.org", "author": "Unknown", "size": 18339}
+{"label": "Captain Knick Knack", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Captain%20Knick%20Knack.zip", "source": "archive.org", "author": "Unknown", "size": 50831}
+{"label": "Commin 5 in 1", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Commin%205%20in%201.zip", "source": "archive.org", "author": "Unknown", "size": 36802}
+{"label": "Duck Adventures", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Duck%20Adventures.zip", "source": "archive.org", "author": "Unknown", "size": 43755}
+{"label": "Magic Maze", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Magic%20Maze.zip", "source": "archive.org", "author": "Unknown", "size": 14909}
+{"label": "Magical Tower", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Magical%20Tower.zip", "source": "archive.org", "author": "Unknown", "size": 29163}
+{"label": "Mega Duck 4 in 1", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Mega%20Duck%204%20in%201.zip", "source": "archive.org", "author": "Unknown", "size": 43376}
+{"label": "Pile Wonder (Alt)", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Pile%20Wonder%20%28Alt%29.zip", "source": "archive.org", "author": "Unknown", "size": 18462}
+{"label": "Pile Wonder", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Pile%20Wonder.zip", "source": "archive.org", "author": "Unknown", "size": 18462}
+{"label": "Puppet Knight", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Puppet%20Knight.zip", "source": "archive.org", "author": "Unknown", "size": 33085}
+{"label": "Railway", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Railway.zip", "source": "archive.org", "author": "Unknown", "size": 33525}
+{"label": "Snake Roy", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Snake%20Roy.zip", "source": "archive.org", "author": "Unknown", "size": 29224}
+{"label": "Street Rider", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Street%20Rider.zip", "source": "archive.org", "author": "Unknown", "size": 17346}
+{"label": "Suleiman's Treasure", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Suleiman%27s%20Treasure.zip", "source": "archive.org", "author": "Unknown", "size": 36997}
+{"label": "The Brick Wall", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/The%20Brick%20Wall.zip", "source": "archive.org", "author": "Unknown", "size": 12062}
+{"label": "Trap Turn", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Trap%20Turn.zip", "source": "archive.org", "author": "Unknown", "size": 13844}
+{"label": "Vex", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Vex.zip", "source": "archive.org", "author": "Unknown", "size": 12738}
+{"label": "Worm Visitor", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Worm%20Visitor.zip", "source": "archive.org", "author": "Unknown", "size": 39587}
+{"label": "Zipball", "system": "megaduck", "url": "https://archive.org/download/MegaDuck201808/ROMS.zip/Zipball.zip", "source": "archive.org", "author": "Unknown", "size": 24186}

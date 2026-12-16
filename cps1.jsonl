@@ -1,4 +1,38 @@
-# Free games list for: Capcom PlaySystem 1 (EmuELEC folder name: cps1)
-# One game per line, written as JSON. Lines that start with # are ignored. Only add free, public-domain or homebrew games that the author lets people share.
-# Accepted file types: .7z .zip
-# {"label": "Game name", "system": "cps1", "url": "https://direct.link/to/the/game/file", "source": "where it comes from", "author": "who made it", "size": 12345}
+{"label": "1941", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/1941.zip", "source": "archive.org", "author": "Unknown", "size": 1415577}
+{"label": "3wonders", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/3wonders.zip", "source": "archive.org", "author": "Unknown", "size": 2474639}
+{"label": "captcomm", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/captcomm.zip", "source": "archive.org", "author": "Unknown", "size": 2548039}
+{"label": "cawing", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/cawing.zip", "source": "archive.org", "author": "Unknown", "size": 1436549}
+{"label": "cps1frog", "system": "cps1", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/cps1frog.zip", "source": "archive.org", "author": "Unknown", "size": 52305}
+{"label": "cworld2j", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/cworld2j.zip", "source": "archive.org", "author": "Unknown", "size": 1751121}
+{"label": "dino", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/dino.zip", "source": "archive.org", "author": "Unknown", "size": 4110417}
+{"label": "dynwar", "system": "cps1", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/dynwar.zip", "source": "archive.org", "author": "Unknown", "size": 2191523}
+{"label": "ffight", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/ffight.zip", "source": "archive.org", "author": "Unknown", "size": 1426063}
+{"label": "forgottn", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/forgottn.zip", "source": "archive.org", "author": "Unknown", "size": 1908408}
+{"label": "ganbare", "system": "cps1", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/ganbare.zip", "source": "archive.org", "author": "Unknown", "size": 660561}
+{"label": "ghouls", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/ghouls.zip", "source": "archive.org", "author": "Unknown", "size": 1604321}
+{"label": "gulunpa", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/gulunpa.zip", "source": "archive.org", "author": "Unknown", "size": 462131}
+{"label": "knights", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/knights.zip", "source": "archive.org", "author": "Unknown", "size": 2348810}
+{"label": "kod", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/kod.zip", "source": "archive.org", "author": "Unknown", "size": 2359296}
+{"label": "mbombrd", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/mbombrd.zip", "source": "archive.org", "author": "Unknown", "size": 6511656}
+{"label": "megaman", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/megaman.zip", "source": "archive.org", "author": "Unknown", "size": 3303014}
+{"label": "mercs", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/mercs.zip", "source": "archive.org", "author": "Unknown", "size": 1751121}
+{"label": "mpumpkin", "system": "cps1", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/mpumpkin.zip", "source": "archive.org", "author": "Unknown", "size": 1121976}
+{"label": "msword", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/msword.zip", "source": "archive.org", "author": "Unknown", "size": 1436549}
+{"label": "mtwins", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/mtwins.zip", "source": "archive.org", "author": "Unknown", "size": 1436549}
+{"label": "nemo", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/nemo.zip", "source": "archive.org", "author": "Unknown", "size": 1342177}
+{"label": "pang3", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/pang3.zip", "source": "archive.org", "author": "Unknown", "size": 1530920}
+{"label": "pnickj", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/pnickj.zip", "source": "archive.org", "author": "Unknown", "size": 767344}
+{"label": "pokonyan", "system": "cps1", "url": "https://archive.org/download/MAME_2016_Arcade_Romsets/roms.zip/roms/pokonyan.zip", "source": "archive.org", "author": "Unknown", "size": 714536}
+{"label": "punisher", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/punisher.zip", "source": "archive.org", "author": "Unknown", "size": 4037017}
+{"label": "qad", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/qad.zip", "source": "archive.org", "author": "Unknown", "size": 1090519}
+{"label": "qtono2j", "system": "cps1", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/qtono2j.zip", "source": "archive.org", "author": "Unknown", "size": 1950351}
+{"label": "sf2", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/sf2.zip", "source": "archive.org", "author": "Unknown", "size": 3554672}
+{"label": "sf2ce", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/sf2ce.zip", "source": "archive.org", "author": "Unknown", "size": 3617587}
+{"label": "sf2hf", "system": "cps1", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/sf2hf.zip", "source": "archive.org", "author": "Unknown", "size": 3638558}
+{"label": "sfach", "system": "cps1", "url": "https://archive.org/download/fbnarcade-fullnonmerged/arcade/sfach.zip", "source": "archive.org", "author": "Unknown", "size": 3890216}
+{"label": "slammast", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/slammast.zip", "source": "archive.org", "author": "Unknown", "size": 6585057}
+{"label": "strider", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/strider.zip", "source": "archive.org", "author": "Unknown", "size": 2097152}
+{"label": "unsquad", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/unsquad.zip", "source": "archive.org", "author": "Unknown", "size": 1268776}
+{"label": "varth", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/varth.zip", "source": "archive.org", "author": "Unknown", "size": 1530920}
+{"label": "willow", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/willow.zip", "source": "archive.org", "author": "Unknown", "size": 1772093}
+{"label": "wof", "system": "cps1", "url": "https://archive.org/download/MAME_2003-Plus_Reference/roms/wof.zip", "source": "archive.org", "author": "Unknown", "size": 3921674}
