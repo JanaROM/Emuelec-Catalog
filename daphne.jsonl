@@ -1,21 +1,4 @@
-{"label": "Astron Belt", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Astron%20Belt.zip", "source": "archive.org", "author": "Unknown", "size": 509104619}
-{"label": "Badlands", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Badlands.zip", "source": "archive.org", "author": "Unknown", "size": 707683942}
-{"label": "Bega's Battle", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Bega%27s%20Battle.zip", "source": "archive.org", "author": "Unknown", "size": 451244195}
-{"label": "Cliff Hanger", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Cliff%20Hanger.zip", "source": "archive.org", "author": "Unknown", "size": 2426656522}
-{"label": "Cobra Command", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Cobra%20Command.zip", "source": "archive.org", "author": "Unknown", "size": 699903508}
-{"label": "Cube Quest", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Cube%20Quest.zip", "source": "archive.org", "author": "Unknown", "size": 66007}
-{"label": "Dragon Lair 2", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Dragon%20Lair%202.zip", "source": "archive.org", "author": "Unknown", "size": 2534030704}
-{"label": "Dragon Lair v2.1", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Dragon%20Lair%20v2.1.zip", "source": "archive.org", "author": "Unknown", "size": 1471026298}
-{"label": "Dragon lair", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Dragon%20lair.zip", "source": "archive.org", "author": "Unknown", "size": 1836098519}
-{"label": "Eshs aununmilla", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Eshs%20aununmilla.zip", "source": "archive.org", "author": "Unknown", "size": 815456583}
-{"label": "Galaxy Range", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Galaxy%20Range.zip", "source": "archive.org", "author": "Unknown", "size": 1057069465}
-{"label": "GP World", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/GP%20World.zip", "source": "archive.org", "author": "Unknown", "size": 432202055}
-{"label": "InterStellar", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/InterStellar.zip", "source": "archive.org", "author": "Unknown", "size": 410391674}
-{"label": "M.A.C.H. 3", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/M.A.C.H.%203.zip", "source": "archive.org", "author": "Unknown", "size": 761423462}
-{"label": "Road Blaster", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Road%20Blaster.zip", "source": "archive.org", "author": "Unknown", "size": 726086451}
-{"label": "roms", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/roms.zip", "source": "archive.org", "author": "Unknown", "size": 1028096}
-{"label": "Space Ace", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Space%20Ace.zip", "source": "archive.org", "author": "Unknown", "size": 2040109465}
-{"label": "Star Rider", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Star%20Rider.zip", "source": "archive.org", "author": "Unknown", "size": 159744}
-{"label": "Super Don Quix-Ote", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Super%20Don%20Quix-Ote.zip", "source": "archive.org", "author": "Unknown", "size": 1116691496}
-{"label": "Thayer's Quest", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Thayer%27s%20Quest.zip", "source": "archive.org", "author": "Unknown", "size": 732965109}
-{"label": "Us vs Them", "system": "daphne", "url": "https://archive.org/download/LASERDISC_GAMES/Us%20vs%20Them.zip", "source": "archive.org", "author": "Unknown", "size": 600603361}
+# Free games list for: Daphne (EmuELEC folder name: daphne)
+# One game per line, written as JSON. Lines that start with # are ignored. Only add free, public-domain or homebrew games that the author lets people share.
+# Accepted file types: .daphne
+# {"label": "Game name", "system": "daphne", "url": "https://direct.link/to/the/game/file", "source": "where it comes from", "author": "who made it", "size": 12345}
