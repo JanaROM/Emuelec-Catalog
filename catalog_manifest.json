@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "project": "JANAROM",
+  "notes": "Approved technical baseline; source/license authorization for individual titles is the maintainer responsibility. Add only reviewed free/public-domain/authorized homebrew catalogs. No automatic discovery.",
+  "systems": [
+    {
+      "system": "atari2600",
+      "count": 17,
+      "sha256": "3dd1172aa9b815efabb1e3dcf417509e69380f6ac9dbd604158f8573a548be8f",
+      "provenance": "Recovered curated baseline, declared sources: github.com/retrobrews/atari2600-games"
+    },
+    {
+      "system": "atarilynx",
+      "count": 12,
+      "sha256": "1ef075587abd87de6c64aac16b2c2906b96630ad41b33f49276ede14c4ca0523",
+      "provenance": "Recovered curated baseline, declared sources: zophar.net public domain ROMs"
+    },
+    {
+      "system": "c64",
+      "count": 47,
+      "sha256": "e5a9c92763bd674328b7ecb7c4804b08bdd80e7c6dff27b1d14e11db88a2213d",
+      "provenance": "Recovered curated baseline, declared sources: github.com/retrobrews/c64-games"
+    },
+    {
+      "system": "gba",
+      "count": 56,
+      "sha256": "d6e15cf679f76d12913441aa3c5c79f65db6ea20601da946efea0456edeb781c",
+      "provenance": "Recovered curated baseline, declared sources: github.com/retrobrews/gba-games"
+    },
+    {
+      "system": "gbc",
+      "count": 9,
+      "sha256": "67ac01f23636e6abed9f3cd52d6cde357b1d45d88f96102bc13ee066f8fa8787",
+      "provenance": "Recovered curated baseline, declared sources: github.com/retrobrews/gbc-games"
+    },
+    {
+      "system": "genesis",
+      "count": 44,
+      "sha256": "1111a4bab2e6eac19dd20949fd843a61866f9a438a65b23d337fe777c43e8241",
+      "provenance": "Recovered curated baseline, declared sources: github.com/retrobrews/md-games"
+    },
+    {
+      "system": "mastersystem",
+      "count": 56,
+      "sha256": "97e6414fd790fce3452942a1e4c5b55932cd5482eb24a31d931f5d74de97fdcb",
+      "provenance": "Recovered curated baseline, declared sources: github.com/retrobrews/sms-games"
+    },
+    {
+      "system": "n64",
+      "count": 4,
+      "sha256": "adfa3cbc48cfe80db0a4489ef28a212fc2df996749d848a277b58bd295460895",
+      "provenance": "Recovered curated baseline, declared sources: github.com/n64brew/N64brew-GameJam2024; github.com/vrgl117-games/FissionFailure64; github.com/vrgl117-games/sblobber64; zophar.net public domain ROMs"
+    },
+    {
+      "system": "nes",
+      "count": 92,
+      "sha256": "b0bb67f0d27deb569662c9bbbec0b18e49dc7b7a1a33bfcfa1c85198ad35efb3",
+      "provenance": "Recovered curated baseline, declared sources: github.com/retrobrews/nes-games; zophar.net public domain ROMs"
+    },
+    {
+      "system": "snes",
+      "count": 30,
+      "sha256": "c9bf9cc48ccbfa25cd4907a992a09317fd6a56aaeb52f3bc3a0445b512852811",
+      "provenance": "Recovered curated baseline, declared sources: github.com/retrobrews/snes-games; zophar.net public domain ROMs"
+    },
+    {
+      "system": "zxspectrum",
+      "count": 31,
+      "sha256": "eb0e0606111c1eceb5e014c40e063dab2c823a20de88c50e44ed55b7bd36448a",
+      "provenance": "Recovered curated baseline, declared sources: github.com/retrobrews/zxspectrum-games"
+    }
+  ]
+}

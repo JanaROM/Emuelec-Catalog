@@ -1,14 +1,13 @@
 #!/bin/bash
 # Free games catalog installer for EmuELEC (JANAROM)
-BASE="https://raw.githubusercontent.com/JanaROM/Emuelec-Catalog/refs/heads/main"
-DIR="/storage/catalog"
-
-# Remove leftovers of earlier versions (old names). Downloaded games are not touched.
-rm -rf /storage/catalogo /storage/roms/ports_scripts/Catalogo
-rm -f "/storage/roms/ports_scripts/Install Catalog.sh" "/storage/roms/ports_scripts/Uninstall Catalog.sh"
-
-mkdir -p "$DIR/lists" "$DIR/img" "$DIR/logos"
-echo "$BASE" > "$DIR/base_url.txt"
+# JANAROM_SAFE_INSTALLER_V2
+set -euo pipefail
+BASE="${CATALOG_BASE:-https://raw.githubusercontent.com/JanaROM/Emuelec-Catalog/refs/heads/main}"
+FINAL="${CATALOG_DIR:-/storage/catalog}"
+mkdir -p "$(dirname "$FINAL")"
+DIR=$(mktemp -d "$FINAL.stage.XXXXXX")
+trap 'if [ -n "$DIR" ] && [ -d "$DIR" ]; then rm -rf -- "$DIR"; fi' EXIT
+mkdir -p "$DIR/img"
 
 # On-screen message images (downloading, percentages, errors, JANAROM logo...)
 cat > "$DIR/img.b64" << 'B64EOF'
@@ -3161,15 +3160,19 @@ def read_list(path):
             yield None, False
 
 
-def load_sizes():
+def load_sizes(directory=DIR):
     try:
-        return json.load(open(SIZES))
+        data = json.load(open(os.path.join(directory, "sizes.json")))
+        return data if isinstance(data, dict) else {}
     except Exception:
         return {}
 
 
 def size_of(rec, sizes):
-    return int(rec.get("size") or sizes.get(rec["system"] + "/" + slug(rec["label"])) or 0)
+    try:
+        return max(0, int(rec.get("size") or sizes.get(rec["system"] + "/" + slug(rec["label"])) or 0))
+    except (ValueError, TypeError, OverflowError):
+        return 0
 
 
 def fmt_size(n):
@@ -3242,142 +3245,453 @@ def resolve_url(rec):
     return "https://www.zophar.net/download_file/" + m.group(1), None
 
 
-def fetch_lists(base):
-    # Download <system>.jsonl for every known system, in parallel. Keep only lists that have at least one game.
+# Lock is outside runtime, so it remains stable while the runtime directory is swapped.
+from contextlib import contextmanager
+import fcntl
+
+@contextmanager
+def catalog_lock(runtime=DIR):
+    with open(runtime + ".lock", "a") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("JANAROM is already busy; wait for the current operation.")
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+PYEOF
+
+cat > "$DIR/catalog_guard.py" << 'PYEOF'
+"""Strict manifest and JSONL validation; no automatic discovery of remote lists."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import shutil
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+
+from common import clean, slug, VALID
+
+MAX_PER_SYSTEM = 500
+MAX_TOTAL = 5000
+MAX_LIST_BYTES = 2 * 1024 * 1024
+MAX_MANIFEST_BYTES = 256 * 1024
+MAX_LOGO_BYTES = 4 * 1024 * 1024
+MANIFEST = "catalog_manifest.json"
+NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+PNG = b"\x89PNG\r\n\x1a\n"
+
+
+class CatalogError(Exception):
+    pass
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_bytes(path, maximum):
+    path = Path(path)
+    if path.stat().st_size > maximum:
+        raise CatalogError("File too large: " + path.name)
+    return path.read_bytes()
+
+
+def manifest_entries(path):
+    doc = json.loads(read_bytes(path, MAX_MANIFEST_BYTES).decode("utf-8"))
+    if not isinstance(doc, dict) or doc.get("schema") != 1:
+        raise CatalogError("Unsupported manifest schema")
+    entries = doc.get("systems")
+    if not isinstance(entries, list) or not entries:
+        raise CatalogError("Manifest contains no enabled systems")
+    seen, total = set(), 0
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise CatalogError("Invalid manifest entry")
+        name, count, digest = entry.get("system"), entry.get("count"), entry.get("sha256")
+        if not isinstance(name, str) or not NAME_RE.fullmatch(name) or name not in VALID or name in seen:
+            raise CatalogError("Unsupported or duplicated manifest system: " + repr(name))
+        if type(count) is not int or not 1 <= count <= MAX_PER_SYSTEM:
+            raise CatalogError("Invalid or excessive game count for " + name)
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise CatalogError("Invalid SHA256 for " + name)
+        if not isinstance(entry.get("provenance"), str) or not entry["provenance"].strip():
+            raise CatalogError("Missing provenance declaration for " + name)
+        seen.add(name)
+        total += count
+    if total > MAX_TOTAL:
+        raise CatalogError("Catalog exceeds the maximum number of games")
+    return sorted(entries, key=lambda e: e["system"])
+
+
+def safe_https_url(value):
+    if not isinstance(value, str) or not value or any(ord(c) < 33 for c in value):
+        return False
+    try:
+        p = urlsplit(value)
+        return p.scheme == "https" and bool(p.hostname) and not p.username and not p.password
+    except ValueError:
+        return False
+
+
+def validate_list(path, entry):
+    name = entry["system"]
+    data = read_bytes(path, MAX_LIST_BYTES)
+    if sha256(data) != entry["sha256"]:
+        raise CatalogError("SHA256 mismatch: " + name)
+    result, keys = [], set()
+    for number, line in enumerate(data.decode("utf-8-sig").splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        try:
+            rec = json.loads(line)
+            if not isinstance(rec, dict) or rec.get("system") != name:
+                raise ValueError("system does not match filename")
+            label = rec.get("label")
+            if not isinstance(label, str) or not label.strip() or any(ord(c) < 32 for c in label):
+                raise ValueError("invalid label")
+            key = slug(label)
+            title = clean(label)
+            if not key or not title or len(title.encode("utf-8")) > 160:
+                raise ValueError("invalid/too long menu filename")
+            if key in keys:
+                raise ValueError("duplicate game key")
+            if not isinstance(rec.get("source"), str) or not rec["source"].strip():
+                raise ValueError("missing source")
+            if not (rec.get("url") or rec.get("page")):
+                raise ValueError("missing URL/page")
+            for field in ("url", "page"):
+                if rec.get(field) and not safe_https_url(rec[field]):
+                    raise ValueError("URL must be HTTPS")
+            if rec.get("size") is not None and (type(rec["size"]) is not int or rec["size"] < 0):
+                raise ValueError("invalid size")
+            keys.add(key)
+            result.append(rec)
+        except Exception as exc:
+            raise CatalogError("%s line %d: %s" % (name, number, exc)) from exc
+        if len(result) > MAX_PER_SYSTEM:
+            raise CatalogError("Too many records in " + name)
+    if len(result) != entry["count"]:
+        raise CatalogError("Count mismatch: %s (%d, expected %d)" % (name, len(result), entry["count"]))
+    return result
+
+
+def verify_catalog(directory):
+    directory = Path(directory)
+    entries = manifest_entries(directory / MANIFEST)
+    expected = {e["system"] + ".jsonl" for e in entries}
+    actual = {p.name for p in (directory / "lists").glob("*.jsonl")}
+    if actual != expected:
+        raise CatalogError("Local files do not match manifest; refresh required")
+    return [(e["system"], validate_list(directory / "lists" / (e["system"] + ".jsonl"), e))
+            for e in entries]
+
+
+def verify_system(directory, name):
+    directory = Path(directory)
+    entries = manifest_entries(directory / MANIFEST)
+    for entry in entries:
+        if entry["system"] == name:
+            return validate_list(directory / "lists" / (name + ".jsonl"), entry)
+    raise CatalogError("System not enabled: " + name)
+
+
+def get_file(base, relative, dest, maximum, timeout=30):
+    """Fetch only metadata/assets; local file fixtures require explicit test mode."""
+    dest = Path(dest)
+    if base.startswith("file://") and os.environ.get("CATALOG_TEST_FILE") == "1":
+        p = Path(unquote(urlsplit(base).path)) / relative
+        data = read_bytes(p, maximum)
+        dest.write_bytes(data)
+        return
+    if not safe_https_url(base):
+        raise CatalogError("Catalog base must use HTTPS")
+    url = base.rstrip("/") + "/" + relative + "?v=" + os.environ.get("CATALOG_FETCH_STAMP", "")
+    subprocess.run(["curl", "-fLsS", "--proto", "=https", "--proto-redir", "=https",
+                    "--connect-timeout", "10", "--max-time", str(timeout),
+                    "--max-filesize", str(maximum), "-o", str(dest), url],
+                   check=True, timeout=timeout + 5, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if dest.stat().st_size > maximum:
+        raise CatalogError("Downloaded file too large: " + relative)
+
+
+def sync_to(base, stage, old_directory=None):
+    """Stage ALL approved metadata. Failure aborts rather than publishing partial cache."""
     from concurrent.futures import ThreadPoolExecutor
-    os.makedirs(os.path.join(DIR, "lists"), exist_ok=True)
-    stamp = "?t=%d" % int(time.time()) if base.startswith("http") else ""
-
-    def one(name):
-        tmp = "/tmp/catalog_list_%s.jsonl" % name
-        rc = curl_rc("%s/%s.jsonl%s" % (base, name, stamp), tmp, 60)
-        if rc == 22:
-            return name, "missing"
-        if rc != 0:
-            return name, "failed"
-        n = sum(1 for r, ok in read_list(tmp) if ok)
-        if n == 0:
-            os.remove(tmp)
-            return name, "empty"
-        shutil.move(tmp, os.path.join(DIR, "lists", name + ".jsonl"))
-        return name, n
-
-    with ThreadPoolExecutor(8) as ex:
-        results = list(ex.map(one, sorted(NAMES)))
-    if any(isinstance(r, int) for _, r in results):
-        # remote is the source of truth: drop local lists that no longer exist or became empty
-        for name, r in results:
-            if r in ("missing", "empty"):
-                p = os.path.join(DIR, "lists", name + ".jsonl")
-                if os.path.exists(p):
-                    os.remove(p)
-    return results
-
-
-def fetch_logos(base, systems):
-    # Download the console logos (logos/<system>.png) for the given systems, in parallel. Missing logos are skipped.
-    from concurrent.futures import ThreadPoolExecutor
-    os.makedirs(LOGOS, exist_ok=True)
-    stamp = "?t=%d" % int(time.time()) if base.startswith("http") else ""
-
-    def one(name):
-        tmp = "/tmp/catalog_logo_%s.png" % name
-        if curl_rc("%s/logos/%s.png%s" % (base, name, stamp), tmp, 60) == 0 and os.path.getsize(tmp) > 0:
-            shutil.move(tmp, os.path.join(LOGOS, name + ".png"))
+    import time
+    stage = Path(stage)
+    (stage / "lists").mkdir(exist_ok=False)
+    (stage / "logos").mkdir(exist_ok=True)
+    os.environ["CATALOG_FETCH_STAMP"] = str(int(time.time()))
+    get_file(base, MANIFEST, stage / MANIFEST, MAX_MANIFEST_BYTES)
+    entries = manifest_entries(stage / MANIFEST)
+    def get_list(e):
+        name = e["system"]
+        p = stage / "lists" / (name + ".jsonl")
+        get_file(base, name + ".jsonl", p, MAX_LIST_BYTES)
+        validate_list(p, e)
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        list(executor.map(get_list, entries))
+    records = verify_catalog(stage)
+    def get_logo(item):
+        name = item[0]
+        path = stage / "logos" / (name + ".png")
+        if old_directory:
+            previous = Path(old_directory) / "logos" / path.name
+            try:
+                data = read_bytes(previous, MAX_LOGO_BYTES)
+                if data.startswith(PNG):
+                    path.write_bytes(data)
+            except (OSError, CatalogError):
+                pass
+        if path.is_file() and path.open("rb").read(8) == PNG:
             return 1
+        for prefix in ("logos-part-1/logos", "logos-part-2/logos", "logos"):
+            tmp = path.with_suffix(".tmp")
+            try:
+                get_file(base, prefix + "/" + path.name, tmp, MAX_LOGO_BYTES, timeout=15)
+                if not tmp.open("rb").read(8) == PNG:
+                    raise CatalogError("Not PNG")
+                os.replace(str(tmp), str(path))
+                return 1
+            except (OSError, CatalogError, subprocess.SubprocessError):
+                if tmp.exists():
+                    tmp.unlink()
         return 0
-
-    with ThreadPoolExecutor(8) as ex:
-        return sum(ex.map(one, list(systems)))
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        logo_count = sum(executor.map(get_logo, records))
+    return len(records), sum(len(rows) for _, rows in records), logo_count
 PYEOF
 
 cat > "$DIR/generate.py" << 'PYEOF'
+"""Build a complete Ports menu off-screen, then publish with backups and rollback."""
 import os
+import shlex
 import shutil
+import tempfile
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
-from common import *
+from common import DIR, ROMS, PROJECT, IMG, LOGOS, NAMES, clean, fmt_size, size_of, slug, installed_paths, load_sizes, catalog_lock
+from catalog_guard import verify_catalog, CatalogError
 
-PORTS = os.path.join(ROMS, "ports_scripts")
-ROOT = os.path.join(PORTS, PROJECT)
-OLD_ROOT = os.path.join(PORTS, "Catalog")      # folder name used before the project was called JANAROM
-GAMELIST = os.path.join(PORTS, "gamelist.xml")
-TOOLS = "0 - Tools"                            # starts with a digit so it always sorts before the consoles
+PORTS = Path(ROMS) / "ports_scripts"
+ROOT = PORTS / PROJECT
+GAMELIST = PORTS / "gamelist.xml"
+TOOLS = "0 - Tools"
 DELETE_DIR = "Installed games - select one to DELETE it"
 
-shutil.rmtree(ROOT, ignore_errors=True)
-shutil.rmtree(OLD_ROOT, ignore_errors=True)
-os.makedirs(ROOT, exist_ok=True)
-sizes = load_sizes()
-total = skipped = installed = 0
-consoles = {}
+
+def project_path(path):
+    p = (path or "").replace("\\", "/").rstrip("/")
+    for root in ("./" + PROJECT, str(ROOT)):
+        if p == root or p.startswith(root + "/"):
+            return True
+    return False
 
 
-def write_entry(folder, fname, command):
-    os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, fname)
-    with open(path, "w") as f:
-        f.write("#!/bin/bash\n" + command + "\n")
-    os.chmod(path, 0o755)
-
-
-def write_gamelist():
-    # Gives every console folder its logo. Other Ports entries in gamelist.xml are left untouched.
-    root = None
-    if os.path.exists(GAMELIST):
-        try:
-            root = ET.parse(GAMELIST).getroot()
-        except Exception:
-            shutil.copy(GAMELIST, GAMELIST + ".bak")
-    if root is None or root.tag != "gameList":
+def make_gamelist(path, consoles, data_dir, runtime_dir):
+    if GAMELIST.exists():
+        root = ET.parse(str(GAMELIST)).getroot()
+        if root.tag != "gameList":
+            raise CatalogError("Existing Ports gamelist is invalid; left untouched.")
+    else:
         root = ET.Element("gameList")
-    for el in list(root.findall("folder")):
-        p = el.findtext("path") or ""
-        if p.startswith("./" + PROJECT) or p.startswith("./Catalog"):
-            root.remove(el)
-
-    def add(path, name, image, desc=None):
-        f = ET.SubElement(root, "folder")
-        ET.SubElement(f, "path").text = path
-        ET.SubElement(f, "name").text = name
+    for element in list(root):
+        if element.tag in ("game", "folder") and project_path(element.findtext("path")):
+            root.remove(element)
+    def add(relative, name, asset, desc=None):
+        el = ET.SubElement(root, "folder")
+        ET.SubElement(el, "path").text = relative
+        ET.SubElement(el, "name").text = name
         if desc:
-            ET.SubElement(f, "desc").text = desc
-        if image and os.path.exists(image):
-            ET.SubElement(f, "image").text = image
-
-    mark = os.path.join(IMG, "janarom.png")
-    add("./" + PROJECT, PROJECT, mark, "Free games catalog for EmuELEC. Only free, public-domain and homebrew games.")
-    add("./%s/%s" % (PROJECT, TOOLS), TOOLS, mark)
+            ET.SubElement(el, "desc").text = desc
+        if (Path(data_dir) / asset).is_file():
+            ET.SubElement(el, "image").text = str(Path(runtime_dir) / asset)
+    add("./" + PROJECT, PROJECT, "img/janarom.png",
+        "Free games catalog for EmuELEC. Only free, public-domain and authorized homebrew games.")
+    add("./%s/%s" % (PROJECT, TOOLS), TOOLS, "img/janarom.png")
     for console, system in sorted(consoles.items()):
-        add("./%s/%s" % (PROJECT, console), console, os.path.join(LOGOS, system + ".png"))
+        add("./%s/%s" % (PROJECT, console), console, "logos/" + system + ".png")
     if hasattr(ET, "indent"):
         ET.indent(root)
-    ET.ElementTree(root).write(GAMELIST, encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(root).write(str(path), encoding="utf-8", xml_declaration=True)
 
 
-for path in list_files():
-    for rec, ok in read_list(path):
-        if not ok or rec["system"] not in VALID:
-            skipped += 1
-            continue
-        system, label = rec["system"], clean(rec["label"])
-        console = NAMES.get(system, system)
-        consoles[console] = system
-        size = fmt_size(size_of(rec, sizes))
-        have = bool(installed_paths(system, label))
-        fname = ("[Installed] " if have else "") + label + (" (%s)" % size if size else "") + ".sh"
-        write_entry(os.path.join(ROOT, console), fname,
-                    "python3 %s/download.py %s %s" % (DIR, system, slug(rec["label"])))
-        total += 1
-        if have:
-            installed += 1
-            write_entry(os.path.join(ROOT, TOOLS, DELETE_DIR), "%s - %s.sh" % (console, label),
-                        "python3 %s/download.py delete %s %s" % (DIR, system, slug(rec["label"])))
+def build_menu(data_dir=DIR, runtime_dir=DIR):
+    """Does not touch the existing Ports directory or gamelist."""
+    records = verify_catalog(data_dir)
+    Path(ROMS).mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix=".janarom-build-", dir=ROMS))
+    root = work / PROJECT
+    root.mkdir()
+    sizes = load_sizes(data_dir)
+    consoles, used = {}, set()
+    installed = total = 0
+    def entry(folder, filename, script, *args):
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / filename
+        key = str(path.relative_to(root)).casefold()
+        if key in used:
+            raise CatalogError("Duplicate menu filename: " + filename)
+        if len(filename.encode("utf-8")) > 240:
+            raise CatalogError("Menu filename too long: " + filename)
+        used.add(key)
+        command = " ".join(shlex.quote(str(a)) for a in ("python3", Path(runtime_dir) / script) + args)
+        with path.open("x", encoding="utf-8", newline="\n") as f:
+            f.write("#!/bin/bash\n" + command + "\n")
+        os.chmod(str(path), 0o755)
+    try:
+        for system, rows in records:
+            console = NAMES[system]
+            if console in consoles:
+                raise CatalogError("Duplicate console display name: " + console)
+            consoles[console] = system
+            for rec in rows:
+                label = clean(rec["label"])
+                size = fmt_size(size_of(rec, sizes))
+                have = bool(installed_paths(system, label))
+                name = ("[Installed] " if have else "") + label + (" (%s)" % size if size else "") + ".sh"
+                entry(root / console, name, "download.py", system, slug(rec["label"]))
+                total += 1
+                if have:
+                    installed += 1
+                    entry(root / TOOLS / DELETE_DIR, "%s - %s.sh" % (console, label[:130]),
+                          "download.py", "delete", system, slug(rec["label"]))
+        if not consoles or not total:
+            raise CatalogError("Empty menu; existing installation kept")
+        entry(root / TOOLS, "Update Catalog.sh", "update.py")
+        entry(root / TOOLS, "About %s.sh" % PROJECT, "about.py")
+        xml = work / "gamelist.xml"
+        make_gamelist(xml, consoles, data_dir, runtime_dir)
+        actual = sum(1 for console in consoles for _ in (root / console).glob("*.sh"))
+        if actual != total:
+            raise CatalogError("Entry count did not match completed build")
+        return work, total, installed, len(consoles)
+    except BaseException:
+        shutil.rmtree(str(work), ignore_errors=True)
+        raise
 
-write_entry(os.path.join(ROOT, TOOLS), "Update Catalog.sh", "python3 %s/update.py" % DIR)
-write_entry(os.path.join(ROOT, TOOLS), "About %s.sh" % PROJECT, "python3 %s/about.py" % DIR)
-write_gamelist()
-print("%d entries created in %s (%d installed, %d invalid lines skipped)" % (total, ROOT, installed, skipped))
+
+def publish_menu(build, runtime_pair=None):
+    """Swap prepared entries. Previous runtime/menu/XML survive on any ordinary failure."""
+    work, total, installed, systems = build
+    PORTS.mkdir(parents=True, exist_ok=True)
+    backup = Path(tempfile.mkdtemp(prefix=".janarom-backup-", dir=ROMS))
+    operations = []
+    if runtime_pair:
+        stage, final = map(Path, runtime_pair)
+        parent = final.parent
+        parent.mkdir(parents=True, exist_ok=True)
+        runtime_backup = Path(tempfile.mkdtemp(prefix="janarom-backup-", dir=str(parent)))
+        operations.append((stage, final, runtime_backup / final.name))
+    operations += [(work / PROJECT, ROOT, backup / PROJECT),
+                   (work / "gamelist.xml", GAMELIST, backup / "gamelist.xml")]
+    moved, published = [], []
+    try:
+        for new, live, saved in operations:
+            if live.exists():
+                os.replace(str(live), str(saved))
+                moved.append((saved, live))
+            os.replace(str(new), str(live))
+            published.append((live, new))
+    except BaseException:
+        rollback_errors = []
+        for live, new in reversed(published):
+            try:
+                os.replace(str(live), str(new))
+            except OSError as exc:
+                rollback_errors.append(str(exc))
+        for saved, live in reversed(moved):
+            try:
+                if live.exists():
+                    raise OSError("Cannot restore over existing path: " + str(live))
+                os.replace(str(saved), str(live))
+            except OSError as exc:
+                rollback_errors.append(str(exc))
+        if rollback_errors:
+            raise RuntimeError("Rollback incomplete; backups preserved: " + "; ".join(rollback_errors))
+        raise
+    finally:
+        # Only remove the private build directory, never the live menu.
+        shutil.rmtree(str(work), ignore_errors=True)
+    print("%d entries, %d systems, %d installed. Menu backup: %s" % (total, systems, installed, backup))
+    return total, systems
+
+
+def main():
+    with catalog_lock(DIR):
+        return publish_menu(build_menu(DIR, DIR))
+
+if __name__ == "__main__":
+    main()
+PYEOF
+
+cat > "$DIR/maintain.py" << 'PYEOF'
+"""Transactional install/update using prepared runtime and menu."""
+import os
+import shutil
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+from common import DIR, catalog_lock
+from catalog_guard import sync_to
+from generate import build_menu, publish_menu
+
+
+def stage_and_publish(stage, final, base):
+    stage, final = Path(stage), Path(final)
+    # Preserve cache and history; unknown-size games are NOT probed during refresh.
+    for name in ("sizes.json", "log.txt"):
+        src = final / name
+        if src.is_file():
+            shutil.copy2(str(src), str(stage / name))
+    systems, games, logos = sync_to(base, stage, final)
+    (stage / "base_url.txt").write_text(base + "\n", encoding="utf-8")
+    prepared = build_menu(str(stage), str(final))
+    if prepared[1] != games or prepared[3] != systems:
+        shutil.rmtree(str(prepared[0]), ignore_errors=True)
+        raise RuntimeError("Staged menu did not match manifest")
+    publish_menu(prepared, (stage, final))
+    # Failure to append to the optional history must not turn a successful
+    # transaction into a false failed installation.
+    try:
+        with (final / "log.txt").open("a", encoding="utf-8") as f:
+            f.write(time.strftime("%Y-%m-%d %H:%M:%S ") +
+                    "VERIFIED: %d systems, %d games, %d logos\n" % (systems, games, logos))
+    except OSError:
+        pass
+    print("JANAROM: verified %d games in %d systems; %d logos." % (games, systems, logos))
+
+
+def install(stage, final, base):
+    with catalog_lock(str(final)):
+        stage_and_publish(stage, final, base)
+
+
+def refresh():
+    final = Path(DIR)
+    base = (final / "base_url.txt").read_text(encoding="utf-8").strip()
+    with catalog_lock(str(final)):
+        work = Path(tempfile.mkdtemp(prefix="janarom-update-", dir=str(final.parent)))
+        stage = work / "catalog"
+        try:
+            shutil.copytree(str(final), str(stage),
+                ignore=shutil.ignore_patterns("lists", "logos", "catalog_manifest.json", "__pycache__", "*.tmp"))
+            stage_and_publish(stage, final, base)
+        finally:
+            shutil.rmtree(str(work), ignore_errors=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4:
+        sys.exit("Usage: maintain.py STAGE FINAL BASE")
+    install(sys.argv[1], sys.argv[2], sys.argv[3])
 PYEOF
 
 cat > "$DIR/download.py" << 'PYEOF'
@@ -3391,10 +3705,12 @@ import zipfile
 from urllib.parse import unquote, urlparse
 
 from common import *
+from catalog_guard import verify_system
+from generate import build_menu, publish_menu
 
 
 def regenerate():
-    subprocess.run([sys.executable, os.path.join(DIR, "generate.py")], stdout=subprocess.DEVNULL)
+    publish_menu(build_menu(DIR, DIR))
 
 
 def fail(message, image="fail"):
@@ -3404,16 +3720,14 @@ def fail(message, image="fail"):
 
 
 def find(system, key):
-    path = os.path.join(DIR, "lists", system + ".jsonl")
-    if os.path.exists(path):
-        for rec, ok in read_list(path):
-            if ok and slug(rec["label"]) == key:
-                return rec
+    for rec in verify_system(DIR, system):
+        if slug(rec["label"]) == key:
+            return rec
     return None
 
 
 def fetch_with_progress(url, out, total):
-    p = subprocess.Popen(["curl"] + CURL_FLAGS + ["-o", out, url])
+    p = subprocess.Popen(["curl"] + CURL_FLAGS + ["--proto", "=https", "--proto-redir", "=https", "--max-time", "1800", "-o", out, url])
     last = 0
     while p.poll() is None:
         if total and os.path.exists(out):
@@ -3500,116 +3814,61 @@ def main():
     reload_menu()
 
 
-main()
+if __name__ == "__main__":
+    try:
+        if len(sys.argv) < 3:
+            raise ValueError("Missing game arguments")
+        with catalog_lock(DIR):
+            main()
+    except Exception as exc:
+        fail("FAILED: " + str(exc))
+        sys.exit(1)
 PYEOF
 
 cat > "$DIR/update.py" << 'PYEOF'
-import os
-import shutil
-import subprocess
-import sys
-import time
-
-from common import *
-
-
-def buster(base):
-    return "?t=%d" % int(time.time()) if base.startswith("http") else ""
-
-
-def update_code(base):
-    # Download the latest installer, check it, run it (it replaces the scripts, lists and images)
-    tmp = "/tmp/catalog_installer.sh"
-    if curl_rc(base + "/instalar.sh" + buster(base), tmp, 120) != 0:
-        return False
-    txt = open(tmp, encoding="utf-8", errors="ignore").read()
-    if "# Free games catalog installer" not in txt or len(txt) < 20000:
-        log("UPDATE: downloaded installer looks wrong, ignoring it")
-        return False
-    if subprocess.run(["bash", "-n", tmp]).returncode != 0:
-        log("UPDATE: downloaded installer has a syntax error, ignoring it")
-        return False
-    env = dict(os.environ, CATALOG_NO_RESTART="1")
-    return subprocess.run(["bash", tmp], env=env).returncode == 0
-
-
-def update_lists(base):
-    results = fetch_lists(base)
-    fetch_logos(base, [n for n, r in results if isinstance(r, int)])
-    good = sum(1 for _, r in results if isinstance(r, int))
-    failed = sum(1 for _, r in results if r == "failed")
-    for name, r in results:
-        if isinstance(r, int):
-            log("UPDATED %s.jsonl (%d games)" % (name, r))
-        elif r == "failed":
-            log("UPDATE FAILED to download %s.jsonl (kept the old list)" % name)
-    return good, failed
+"""Update the approved lists, not executable code."""
+from common import log, show, reload_menu
+from maintain import refresh
 
 
 def main():
-    base = open(os.path.join(DIR, "base_url.txt")).read().strip()
     show("updating")
-    log("UPDATE started")
-    if update_code(base):
-        log("UPDATE: scripts, images and lists updated")
-        ok = True
-    else:
-        log("UPDATE: could not update the scripts, updating only the lists")
-        good, failed = update_lists(base)
-        subprocess.run([sys.executable, os.path.join(DIR, "sizes.py")], stdout=subprocess.DEVNULL)
-        subprocess.run([sys.executable, os.path.join(DIR, "generate.py")], stdout=subprocess.DEVNULL)
-        ok = good > 0
-    show("updated" if ok else "updfail", 2)
+    try:
+        log("UPDATE started (manifest-only)")
+        refresh()
+    except Exception as exc:
+        print("UPDATE FAILED:", exc)
+        try:
+            log("UPDATE FAILED (previous installation kept): " + str(exc))
+        except OSError:
+            pass
+        show("updfail", 2)
+        reload_menu()
+        return 1
+    show("updated", 2)
     reload_menu()
+    return 0
 
-
-main()
+if __name__ == "__main__":
+    import sys
+    sys.exit(main())
 PYEOF
 
 cat > "$DIR/sizes.py" << 'PYEOF'
-# Fills /storage/catalog/sizes.json with the sizes of games whose list line has no "size"
-import json
-
-from common import *
-
-sizes = load_sizes()
-missing = [r for p in list_files() for r, ok in read_list(p) if ok and not size_of(r, sizes)]
-print("%d games without a known size" % len(missing))
-failures = done = 0
-for rec in missing:
-    url, err = resolve_url(rec)
-    if not url:
-        if err == "noint":
-            failures += 1
-            if failures >= 3:
-                log("SIZES: stopped after 3 network failures in a row (no internet?)")
-                break
-        continue
-    failures = 0
-    n = total_size(url, probe=True)
-    if n:
-        sizes[rec["system"] + "/" + slug(rec["label"])] = n
-        done += 1
-json.dump(sizes, open(SIZES, "w"))
-log("SIZES: found %d of %d missing sizes" % (done, len(missing)))
-print("sizes found: %d" % done)
+# No bulk network probing during maintenance. Existing metadata and cache are used.
+# Unknown sizes are estimated by download.py only when the user selects a game.
+from common import log
+if __name__ == "__main__":
+    print("Automatic bulk size probing is disabled in JANAROM 2.")
+    log("SIZES: bulk probing disabled")
 PYEOF
 
 cat > "$DIR/fetchlists.py" << 'PYEOF'
-import os
-
-from common import *
-
-base = open(os.path.join(DIR, "base_url.txt")).read().strip()
-results = fetch_lists(base)
-with_games = [(n, r) for n, r in results if isinstance(r, int)]
-failed = [n for n, r in results if r == "failed"]
-print("lists with games: %s" % ", ".join("%s(%d)" % x for x in with_games))
-if failed:
-    print("could not download: %s" % ", ".join(failed))
-logos = fetch_logos(base, [n for n, r in with_games])
-print("console logos downloaded: %d" % logos)
-log("LISTS: %d lists with games, %d failed" % (len(with_games), len(failed)))
+# Compatibility entry point: safe, verified refresh rather than partial downloads.
+from update import main
+import sys
+if __name__ == "__main__":
+    sys.exit(main())
 PYEOF
 
 cat > "$DIR/folderview.py" << 'PYEOF'
@@ -3692,13 +3951,9 @@ from common import *
 show("about", 6)
 PYEOF
 
-echo "Downloading the game lists and console logos..."
-python3 "$DIR/fetchlists.py"
-echo "Checking game sizes (this can take a minute the first time)..."
-python3 "$DIR/sizes.py"
-python3 "$DIR/generate.py"
-if [ -z "$CATALOG_NO_RESTART" ]; then
-  # turns on "Show Folders" if needed (this restarts the menu); otherwise just restart the menu
-  python3 "$DIR/folderview.py" || systemctl restart emustation
+echo "JANAROM 2: downloading and validating the approved lists and logos..."
+CATALOG_DIR="$DIR" python3 -B "$DIR/maintain.py" "$DIR" "$FINAL" "$BASE"
+echo "Done. Open Ports > JANAROM. Update Catalog refreshes the approved lists only."
+if [ -z "${CATALOG_NO_RESTART:-}" ]; then
+  python3 "$FINAL/folderview.py" || systemctl restart emustation
 fi
-echo "Done. Open Ports > JANAROM. Use 'Update Catalog' (in '0 - Tools') to refresh the lists and the scripts."

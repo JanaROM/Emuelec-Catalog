@@ -24,3 +24,18 @@ Rules
 
 Not available on purpose: `ports`, `setup`, `mplayer`, `karaoke`, `imageviewer` (they run scripts or are not games),
 and `apple2` / `fmtowns` (they only accept command files).
+
+
+## JANAROM 2: explicit, verified catalog manifest
+
+Only lists declared in `catalog_manifest.json` are eligible. Other JSONL files are inert.
+Each manifest entry must name an EmuELEC system already supported by `systems.py`,
+give the exact SHA-256 of the raw JSONL bytes, valid-record count and provenance.
+Use HTTPS, an explicit source, a nonempty label and unique normalized game key.
+Do not enable archives of commercial ROMs without distribution rights. Source labels
+do not establish permission; maintainers must verify authorization for individual games.
+Current limits: 500 records per system, 5,000 total, 2 MiB per list.
+A mismatch, invalid record, missing manifest or failed download rejects the whole
+update and retains the existing menu and lists. Unknown sizes remain blank until download;
+bulk size probing is disabled. Update Catalog refreshes metadata only; use the installer
+to upgrade code. Logos are read from the two existing split directories, or logos/ as fallback.

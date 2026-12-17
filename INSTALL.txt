@@ -4,7 +4,7 @@ JANAROM - FREE GAMES CATALOG FOR EMUELEC - INSTALL GUIDE
 WHAT IT IS
 A catalog of free, public-domain and homebrew games that lives inside EmuELEC (menu: Ports > JANAROM).
 You pick a console, pick a game, and it downloads straight to the right console folder. The menu
-refreshes by itself and the game shows up like any other. Each game shows its size before you download it.
+refreshes by itself and the game shows up like any other. Each game shows its size when known before you download it.
 Only free games: public domain, freeware, or homebrew shared by the author. Nothing commercial.
 
 WHAT YOU NEED
@@ -31,7 +31,8 @@ INSTALL - OPTION A: ONE FILE (no computer skills needed)
 INSTALL - OPTION B: ONE LINE (for people who use SSH)
 Connect to the EmuELEC (ssh root@<its IP>, default password: emuelec) and run:
 
-   curl -L -s https://raw.githubusercontent.com/JanaROM/Emuelec-Catalog/refs/heads/main/instalar.sh | bash
+   curl -fL -o /tmp/janarom-install.sh https://raw.githubusercontent.com/JanaROM/Emuelec-Catalog/refs/heads/main/instalar.sh
+   bash -n /tmp/janarom-install.sh && bash /tmp/janarom-install.sh
 
 (If SSH says "Permission denied", turn off any VPN on your computer.)
 
@@ -41,7 +42,7 @@ HOW TO USE IT
   "Download complete!" and the menu restarts. The game is now in its console, ready to play.
 - Games you already have are marked [Installed].
 - To free space: Ports > JANAROM > "0 - Tools" > "Installed games - select one to DELETE it" > pick a game. It is deleted at once.
-- Ports > JANAROM > "0 - Tools" > Update Catalog downloads the newest game lists and scripts.
+- Ports > JANAROM > "0 - Tools" > Update Catalog downloads only the approved game lists (catalog_manifest.json); install again to update the code.
 - Ports > JANAROM > "0 - Tools" > About JANAROM shows the project screen. Each console folder shows its own logo if your theme displays folder images.
 
 WHAT THE INSTALLER CHANGES
@@ -75,7 +76,7 @@ JANAROM - CATALOGO DE JUEGOS LIBRES PARA EMUELEC - GUIA DE INSTALACION
 QUE ES
 Un catalogo de juegos libres, de dominio publico y homebrew que vive dentro de EmuELEC (menu: Ports > JANAROM).
 Eliges una consola, eliges un juego y se descarga directo a la carpeta de esa consola. El menu se actualiza
-solo y el juego aparece como cualquier otro. Cada juego muestra su tamano antes de descargarlo.
+solo y el juego aparece como cualquier otro. Cada juego muestra su tamano cuando se conoce antes de descargarlo.
 Solo juegos libres: dominio publico, freeware o homebrew que el autor deja compartir. Nada comercial.
 
 QUE NECESITAS
@@ -102,7 +103,8 @@ INSTALAR - OPCION A: UN SOLO ARCHIVO (sin conocimientos tecnicos)
 INSTALAR - OPCION B: UNA LINEA (para quien usa SSH)
 Conectate al EmuELEC (ssh root@<su IP>, clave por defecto: emuelec) y ejecuta:
 
-   curl -L -s https://raw.githubusercontent.com/JanaROM/Emuelec-Catalog/refs/heads/main/instalar.sh | bash
+   curl -fL -o /tmp/janarom-install.sh https://raw.githubusercontent.com/JanaROM/Emuelec-Catalog/refs/heads/main/instalar.sh
+   bash -n /tmp/janarom-install.sh && bash /tmp/janarom-install.sh
 
 (Si SSH dice "Permission denied", apaga cualquier VPN en tu computadora.)
 
@@ -112,7 +114,7 @@ COMO USARLO
   y el menu se reinicia. El juego ya esta en su consola, listo para jugar.
 - Los juegos que ya tienes aparecen marcados con [Installed].
 - Para liberar espacio: Ports > JANAROM > "0 - Tools" > "Installed games - select one to DELETE it" > elige un juego. Se borra de inmediato.
-- Ports > JANAROM > "0 - Tools" > Update Catalog baja las listas de juegos y los scripts mas nuevos.
+- Ports > JANAROM > "0 - Tools" > Update Catalog baja solo las listas aprobadas en catalog_manifest.json; instala nuevamente para actualizar el codigo.
 - Ports > JANAROM > "0 - Tools" > About JANAROM muestra la pantalla del proyecto. Cada carpeta de consola muestra su logo si tu tema muestra imagenes de carpetas.
 
 QUE CAMBIA EL INSTALADOR
@@ -137,3 +139,20 @@ CREDITOS
 Los juegos pertenecen a sus autores y se descargan de los sitios donde ellos los comparten, sobre todo la
 coleccion RetroBrews (github.com/retrobrews), Zophar's Domain (seccion de dominio publico) y la comunidad
 N64brew. Si eres autor de un juego y quieres que lo quitemos del catalogo, avisa a quien mantiene el proyecto.
+
+
+JANAROM 2 / SAFE UPDATES
+- Catalog manifest required: only explicitly listed systems with matching count and SHA256 are loaded.
+- A failed refresh retains the old runtime and menu. The installer is staged before publication.
+- On-screen messages and console-folder layout are retained; sizes may be blank until selected.
+- Backups are retained under /storage/janarom-backup-* and /storage/roms/.janarom-backup-*.
+- Only enable catalog entries whose distribution authorization has been independently checked.
+- Do not use Update Catalog on JANAROM 1 to install JANAROM 2: run the new installer first.
+
+JANAROM 2 / ACTUALIZACIONES SEGURAS
+- Se requiere el manifiesto: se habilitan solo sistemas declarados, con recuento y SHA256 correctos.
+- Una actualizacion fallida conserva el menu y las listas anteriores; se prepara antes de publicarse.
+- Se conservan las pantallas y carpetas por consola; un tamano desconocido puede quedar en blanco.
+- Se guardan respaldos en /storage/janarom-backup-* y /storage/roms/.janarom-backup-*.
+- Habilita solo juegos con autorizacion de distribucion comprobada.
+- No uses Update Catalog de JANAROM 1 para instalar JANAROM 2: usa primero el instalador nuevo.

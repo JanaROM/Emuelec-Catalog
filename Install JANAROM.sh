@@ -3,8 +3,8 @@
 # Copy this file to the ports_scripts folder of your EmuELEC (the "roms" share), update the game lists,
 # then open it from Ports. It downloads the latest installer from GitHub and runs it.
 BASE="${CATALOG_BASE:-https://raw.githubusercontent.com/JanaROM/Emuelec-Catalog/refs/heads/main}"
-WORK=/tmp/catalog_setup
-rm -rf "$WORK"; mkdir -p "$WORK"
+WORK=$(mktemp -d /tmp/janarom-setup.XXXXXX) || exit 1
+trap 'rm -rf -- "$WORK"' EXIT
 
 # on-screen messages (small embedded images)
 python3 - "$WORK" << 'PYEOF'
@@ -445,22 +445,22 @@ PYEOF
 
 . /etc/profile 2>/dev/null
 RES=( $(get_resolution 2>/dev/null) )
-W=${RES[0]}; H=${RES[1]}
+W=${RES[0]:-}; H=${RES[1]:-}
 show() {
   # draw a full-screen message, scaled to the TV resolution (same method as EmuELEC's own splash script)
   if [ -n "$W" ] && [ -n "$H" ]; then
-    ffplay -fs -loglevel error -nostats -autoexit -vf "scale=$W:$H:force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:(oh-ih)/2:color=0x101820,setsar=1" -i "$WORK/$1.png" >/dev/null 2>&1
+    timeout 8 ffplay -fs -loglevel error -nostats -autoexit -vf "scale=$W:$H:force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:(oh-ih)/2:color=0x101820,setsar=1" -i "$WORK/$1.png" >/dev/null 2>&1
   else
-    ffplay -fs -loglevel error -nostats -autoexit -i "$WORK/$1.png" >/dev/null 2>&1
+    timeout 8 ffplay -fs -loglevel error -nostats -autoexit -i "$WORK/$1.png" >/dev/null 2>&1
   fi
 }
 
 show installing
 if curl -L -s -f -m 180 -o "$WORK/instalar.sh" "$BASE/instalar.sh?t=$(date +%s)" \
-   && grep -q "# Free games catalog installer" "$WORK/instalar.sh" \
+   && grep -q "# JANAROM_SAFE_INSTALLER_V2" "$WORK/instalar.sh" \
    && [ "$(wc -c < "$WORK/instalar.sh")" -gt 20000 ] \
    && bash -n "$WORK/instalar.sh" \
-   && CATALOG_NO_RESTART=1 bash "$WORK/instalar.sh" > "$WORK/install.log" 2>&1; then
+   && CATALOG_BASE="$BASE" CATALOG_NO_RESTART=1 bash "$WORK/instalar.sh" > "$WORK/install.log" 2>&1; then
   show installed
   sleep 2
   # turns on "Show Folders" if needed (this restarts the menu); otherwise just restart the menu
@@ -469,4 +469,5 @@ else
   cp "$WORK/install.log" /storage/catalog_install.log 2>/dev/null
   show installfail
   sleep 4
+  exit 1
 fi
